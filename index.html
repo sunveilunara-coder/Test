@@ -37,13 +37,14 @@
           </svg>
         </button>
 
-        <div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+        <div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
           <span class="dot is-active" data-dot="0"></span>
           <span class="dot" data-dot="1"></span>
           <span class="dot" data-dot="2"></span>
           <span class="dot" data-dot="3"></span>
           <span class="dot" data-dot="4"></span>
           <span class="dot" data-dot="5"></span>
+          <span class="dot" data-dot="6"></span>
         </div>
 
         <div class="header-spacer" aria-hidden="true"></div>
@@ -140,8 +141,27 @@
           </div>
         </div>
 
-        <!-- Page 7 (Summary) -->
+        <!-- Page 7 -->
         <div class="page" data-step="6">
+          <h1 class="title">One request I'll do:</h1>
+
+          <textarea
+            id="requestInput"
+            class="textarea textarea-spaced"
+            rows="3"
+            aria-label="One request I'll do"
+            placeholder="Type here"
+          ></textarea>
+
+          <div class="actions">
+            <button type="button" class="btn btn-blue btn-wide" id="continueFromRequest">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 8 (Summary) -->
+        <div class="page" data-step="7">
           <h1 class="title title-summary">All wrapped up</h1>
           <p class="subtitle">This'll be sent to me and I'll continue from there,</p>
 
@@ -176,6 +196,10 @@
             <div class="summary-pill pill-blue">
               <span class="summary-q">Help with voice clips?</span>
               <span class="summary-a" id="summaryVoiceClips"></span>
+            </div>
+            <div class="summary-pill pill-red">
+              <span class="summary-q">One request I'll do</span>
+              <span class="summary-a" id="summaryRequest"></span>
             </div>
           </div>
 
