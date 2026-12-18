@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello Pretty RGB Princess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-step="0">
+  <!-- Soft eye-friendly ambient RGB orbs -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-r"></div>
+    <div class="blob blob-g"></div>
+    <div class="blob blob-b"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+  </div>
+
+  <main class="shell">
+    <section class="card" id="card" aria-live="polite">
+      <header class="card-header">
+        <button
+          type="button"
+          class="back-btn is-hidden"
+          id="backBtn"
+          aria-label="Go back"
+          title="Back"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+          <span class="dot is-active" data-dot="0"></span>
+          <span class="dot" data-dot="1"></span>
+          <span class="dot" data-dot="2"></span>
+          <span class="dot" data-dot="3"></span>
+          <span class="dot" data-dot="4"></span>
+          <span class="dot" data-dot="5"></span>
+        </div>
+
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <div class="pages" id="pages">
+        <!-- Page 1 -->
+        <div class="page is-active is-visible" data-step="0">
+          <div class="rgb-orb-badge" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h1 class="title title-hero">Hello Pretty <span class="rgb-text">RGB</span> Princess</h1>
+          <div class="actions">
+            <button type="button" class="btn btn-blue btn-wide" id="continueFromIntro">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page" data-step="1">
+          <h1 class="title">Would you like to indulge in my tom foolery?</h1>
+          <div class="actions actions-row">
+            <button type="button" class="btn btn-green" data-answer="tomFoolery" data-value="Yes">
+              Yes
+            </button>
+            <button type="button" class="btn btn-red" data-answer="tomFoolery" data-value="No you're weird asf">
+              No you're weird asf
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page" data-step="2">
+          <h1 class="title">What are your thoughts on trapping people?</h1>
+          <p class="subtitle">
+            (People pretending to be girls/women online)<br />
+            (catfishing)
+          </p>
+
+          <label class="field-label" for="thoughtsInput">Answer here:</label>
+          <textarea
+            id="thoughtsInput"
+            class="textarea"
+            rows="3"
+            placeholder="Write whatever comes to mind..."
+          ></textarea>
+
+          <div class="actions">
+            <button type="button" class="btn btn-blue btn-wide" id="continueFromThoughts">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page" data-step="3">
+          <h1 class="title">Would YOU like to help me with those bullshit?</h1>
+          <div class="actions actions-row">
+            <button type="button" class="btn btn-green" data-answer="helpOut" data-value="Yes">
+              Yes
+            </button>
+            <button type="button" class="btn btn-red" data-answer="helpOut" data-value="No fuck you weird bitch">
+              No fuck you weird bitch
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page" data-step="4">
+          <h1 class="title">Will you allow me to speak my mind even if its some inappropriate shit</h1>
+          <p class="subtitle">(You can tell me if you're uncomfortable with it)</p>
+          <div class="actions actions-row">
+            <button type="button" class="btn btn-green" data-answer="speakMind" data-value="Yes">
+              Yes
+            </button>
+            <button type="button" class="btn btn-red" data-answer="speakMind" data-value="Hell No, have some boundaries">
+              Hell No, have some boundaries
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 6 -->
+        <div class="page" data-step="5">
+          <h1 class="title">What I meant by helping was voice clips</h1>
+          <p class="subtitle">(I won't ask for any nsfw/inappropriate ones)</p>
+          <div class="actions actions-row">
+            <button type="button" class="btn btn-green" data-answer="voiceClips" data-value="Sure">
+              Sure
+            </button>
+            <button type="button" class="btn btn-red" data-answer="voiceClips" data-value="Deadass? Go ask someone else">
+              Deadass? Go ask someone else
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 7 (Summary) -->
+        <div class="page" data-step="6">
+          <h1 class="title title-summary">All wrapped up</h1>
+          <p class="subtitle">This'll be sent to me and I'll continue from there,</p>
+
+          <div class="webhook-status is-hidden" id="webhookStatus" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="webhookStatusText">Sending response...</span>
+            <button type="button" class="status-retry is-hidden" id="retrySendBtn">Retry</button>
+          </div>
+
+          <div class="result-pill is-yes" id="resultCard">
+            <span class="result-label">The result will be:</span>
+            <p class="result-text" id="resultText"></p>
+          </div>
+
+          <div class="summary-list">
+            <div class="summary-pill pill-green">
+              <span class="summary-q">Indulge in tom foolery?</span>
+              <span class="summary-a" id="summaryFoolery"></span>
+            </div>
+            <div class="summary-pill pill-blue">
+              <span class="summary-q">Thoughts on trapping / catfishing</span>
+              <span class="summary-a" id="summaryThoughts"></span>
+            </div>
+            <div class="summary-pill pill-red">
+              <span class="summary-q">Help out with it?</span>
+              <span class="summary-a" id="summaryHelp"></span>
+            </div>
+            <div class="summary-pill pill-green">
+              <span class="summary-q">Allow me to speak my mind?</span>
+              <span class="summary-a" id="summarySpeakMind"></span>
+            </div>
+            <div class="summary-pill pill-blue">
+              <span class="summary-q">Help with voice clips?</span>
+              <span class="summary-a" id="summaryVoiceClips"></span>
+            </div>
+          </div>
+
+          <div class="actions actions-row">
+            <button type="button" class="btn btn-blue" id="copyBtn">Copy Answers</button>
+            <button type="button" class="btn btn-ghost" id="restartBtn">Start Over</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+</body>
+</html>
