@@ -1,7 +1,7 @@
 (() => {
   const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/0ui2m50llkpdmavgc4rwbr7eya3xxhkh";
-  const SUMMARY_STEP = 6;
-  const TOTAL_QUESTIONS = 6;
+  const SUMMARY_STEP = 7;
+  const TOTAL_QUESTIONS = 7;
 
   const RESULT_MOSTLY_YES =
     "I'll talk to you more, if you said yes to everything + I'll ask for your insta so I can send u random reels >:)";
@@ -16,6 +16,8 @@
   const continueFromIntro = document.getElementById("continueFromIntro");
   const thoughtsInput = document.getElementById("thoughtsInput");
   const continueFromThoughts = document.getElementById("continueFromThoughts");
+  const requestInput = document.getElementById("requestInput");
+  const continueFromRequest = document.getElementById("continueFromRequest");
   const resultCard = document.getElementById("resultCard");
   const resultText = document.getElementById("resultText");
   const summaryFoolery = document.getElementById("summaryFoolery");
@@ -23,6 +25,7 @@
   const summaryHelp = document.getElementById("summaryHelp");
   const summarySpeakMind = document.getElementById("summarySpeakMind");
   const summaryVoiceClips = document.getElementById("summaryVoiceClips");
+  const summaryRequest = document.getElementById("summaryRequest");
   const webhookStatus = document.getElementById("webhookStatus");
   const webhookStatusText = document.getElementById("webhookStatusText");
   const retrySendBtn = document.getElementById("retrySendBtn");
@@ -37,6 +40,7 @@
     helpOut: "",
     speakMind: "",
     voiceClips: "",
+    request: "",
   };
 
   let currentStep = 0;
@@ -91,6 +95,7 @@
     summaryHelp.textContent = answers.helpOut || "No answer selected";
     summarySpeakMind.textContent = answers.speakMind || "No answer selected";
     summaryVoiceClips.textContent = answers.voiceClips || "No answer selected";
+    summaryRequest.textContent = answers.request.trim() || "No request written";
   }
 
   function setWebhookStatus(state, message = "", showRetry = false) {
@@ -123,6 +128,7 @@
       help_out: answers.helpOut || "No answer selected",
       speak_mind: answers.speakMind || "No answer selected",
       voice_clips: answers.voiceClips || "No answer selected",
+      one_request: answers.request.trim() || "No request written",
       yes_count: `${outcome.yesCount}/4`,
       result_outcome: outcome.label,
       result_message: outcome.message,
@@ -174,10 +180,11 @@
     }
   }
 
-  function autoResizeTextarea() {
-    thoughtsInput.style.height = "auto";
-    const nextHeight = Math.min(Math.max(thoughtsInput.scrollHeight, 112), 220);
-    thoughtsInput.style.height = `${nextHeight}px`;
+  function autoResizeTextarea(el) {
+    if (!el) return;
+    el.style.height = "auto";
+    const nextHeight = Math.min(Math.max(el.scrollHeight, 112), 220);
+    el.style.height = `${nextHeight}px`;
   }
 
   function goToStep(nextStep) {
@@ -218,7 +225,9 @@
       );
 
       if (nextStep === 2) {
-        autoResizeTextarea();
+        autoResizeTextarea(thoughtsInput);
+      } else if (nextStep === 6) {
+        autoResizeTextarea(requestInput);
       }
       const endHeight = nextPage.offsetHeight;
       pagesContainer.style.height = `${endHeight}px`;
@@ -239,6 +248,8 @@
 
         if (currentStep === 2) {
           thoughtsInput.focus({ preventScroll: true });
+        } else if (currentStep === 6) {
+          requestInput.focus({ preventScroll: true });
         }
       }, 450);
     }, 240);
@@ -283,12 +294,22 @@
 
   thoughtsInput.addEventListener("input", () => {
     answers.thoughts = thoughtsInput.value;
-    autoResizeTextarea();
+    autoResizeTextarea(thoughtsInput);
   });
 
   continueFromThoughts.addEventListener("click", () => {
     answers.thoughts = thoughtsInput.value;
     goToStep(3);
+  });
+
+  requestInput.addEventListener("input", () => {
+    answers.request = requestInput.value;
+    autoResizeTextarea(requestInput);
+  });
+
+  continueFromRequest.addEventListener("click", () => {
+    answers.request = requestInput.value;
+    goToStep(SUMMARY_STEP);
   });
 
   backBtn.addEventListener("click", () => goToStep(currentStep - 1));
@@ -305,6 +326,7 @@
       `Would YOU like to help me with those bullshit?: ${answers.helpOut || "No answer selected"}`,
       `Will you allow me to speak my mind even if its some inappropriate shit?: ${answers.speakMind || "No answer selected"}`,
       `What I meant by helping was voice clips: ${answers.voiceClips || "No answer selected"}`,
+      `One request I'll do: ${answers.request.trim() || "No request written"}`,
       `Result (${outcome.yesCount}/4 Yes — ${outcome.label}): ${outcome.message}`,
     ].join("\n\n");
 
@@ -324,10 +346,13 @@
     answers.helpOut = "";
     answers.speakMind = "";
     answers.voiceClips = "";
+    answers.request = "";
     lastSentSignature = null;
     delete document.body.dataset.outcome;
     thoughtsInput.value = "";
-    autoResizeTextarea();
+    requestInput.value = "";
+    autoResizeTextarea(thoughtsInput);
+    autoResizeTextarea(requestInput);
     setWebhookStatus("hidden");
     goToStep(0);
   });
@@ -345,6 +370,14 @@
       event.preventDefault();
       answers.thoughts = thoughtsInput.value;
       goToStep(3);
+    } else if (
+      currentStep === 6 &&
+      event.key === "Enter" &&
+      (event.ctrlKey || event.metaKey)
+    ) {
+      event.preventDefault();
+      answers.request = requestInput.value;
+      goToStep(SUMMARY_STEP);
     }
   });
 
