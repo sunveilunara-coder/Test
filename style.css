@@ -35,13 +35,14 @@ body[data-step="2"],
 body[data-step="5"] {
   --active-glow: var(--blue-glow);
 }
-body[data-step="3"] {
+body[data-step="3"],
+body[data-step="6"] {
   --active-glow: var(--red-glow);
 }
-body[data-step="6"] {
+body[data-step="7"] {
   --active-glow: var(--green-glow);
 }
-body[data-step="6"][data-outcome="no"] {
+body[data-step="7"][data-outcome="no"] {
   --active-glow: var(--red-glow);
 }
 
@@ -243,7 +244,9 @@ body {
 .dot[data-dot="0"].is-done,
 .dot[data-dot="0"].is-active,
 .dot[data-dot="3"].is-done,
-.dot[data-dot="3"].is-active {
+.dot[data-dot="3"].is-active,
+.dot[data-dot="6"].is-done,
+.dot[data-dot="6"].is-active {
   background: var(--red);
   box-shadow: 0 0 12px var(--red-glow);
 }
@@ -435,6 +438,10 @@ body {
   transition:
     box-shadow 0.3s var(--ease-silk),
     background 0.3s var(--ease-silk);
+}
+
+.textarea-spaced {
+  margin-top: 8px;
 }
 
 .textarea::placeholder {
